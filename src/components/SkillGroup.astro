@@ -1,0 +1,39 @@
+---
+import type { SkillGroup } from '../data/resume';
+interface Props { group: SkillGroup }
+const { group } = Astro.props;
+---
+<dt class="group-label">{group.label}</dt>
+<dd class="pill-list">
+  {group.items.map(item => (
+    <span class="skill-tag">{item}</span>
+  ))}
+</dd>
+
+<style>
+  .group-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding-top: 0.3rem;
+    white-space: nowrap;
+  }
+  .pill-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 0;
+  }
+  .skill-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--body);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 0.2rem 0.55rem;
+    line-height: 1.5;
+  }
+</style>

@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(pnpm create *)",
+      "Bash(pnpm install *)",
+      "Bash(node -e ' *)",
+      "Bash(pnpm build *)",
+      "Bash(pnpm preview *)",
+      "mcp__Claude_Preview__preview_start"
+    ]
+  }
+}

@@ -1,0 +1,380 @@
+/* ─── Custom Properties ─── */
+:root {
+  --void:    #09090f;
+  --surface: #111118;
+  --border:  #1e1e2e;
+  --muted:   #4a4a6a;
+  --body:    #c8c8e0;
+  --bright:  #e8e8f8;
+  --accent:  #7c6af7;
+  --accent2: #4fa3e0;
+}
+
+/* ─── Reset & Base ─── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  background: var(--void);
+  color: var(--body);
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+a:hover { color: var(--accent); }
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--void); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+/* ─── Star Field ─── */
+.star-field {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.stars-sm,
+.stars-md,
+.stars-lg {
+  position: absolute;
+  inset: 0;
+}
+
+.stars-sm::after,
+.stars-md::after,
+.stars-lg::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 50%;
+}
+
+.stars-sm::after {
+  width: 1px;
+  height: 1px;
+  background: transparent;
+  animation: drift-sm 120s linear infinite;
+  box-shadow:
+    162px 514px 0 0px rgba(200,205,240,0.55),
+    1379px 95px 0 0px rgba(200,205,240,0.55),
+    1526px 627px 0 0px rgba(200,205,240,0.55),
+    1780px 525px 0 0px rgba(200,205,240,0.55),
+    817px 1572px 0 0px rgba(200,205,240,0.55),
+    1361px 621px 0 0px rgba(200,205,240,0.55),
+    426px 122px 0 0px rgba(200,205,240,0.55),
+    1539px 1637px 0 0px rgba(200,205,240,0.55),
+    1184px 9px 0 0px rgba(200,205,240,0.55),
+    1241px 978px 0 0px rgba(200,205,240,0.55),
+    1144px 1418px 0 0px rgba(200,205,240,0.55),
+    1602px 55px 0 0px rgba(200,205,240,0.55),
+    1990px 795px 0 0px rgba(200,205,240,0.55),
+    991px 908px 0 0px rgba(200,205,240,0.55),
+    1144px 688px 0 0px rgba(200,205,240,0.55),
+    877px 656px 0 0px rgba(200,205,240,0.55),
+    1916px 1147px 0 0px rgba(200,205,240,0.55),
+    1151px 1468px 0 0px rgba(200,205,240,0.55),
+    1525px 1571px 0 0px rgba(200,205,240,0.55),
+    955px 1403px 0 0px rgba(200,205,240,0.55),
+    580px 644px 0 0px rgba(200,205,240,0.55),
+    434px 500px 0 0px rgba(200,205,240,0.55),
+    1149px 94px 0 0px rgba(200,205,240,0.55),
+    1331px 1647px 0 0px rgba(200,205,240,0.55),
+    1979px 1354px 0 0px rgba(200,205,240,0.55),
+    1663px 46px 0 0px rgba(200,205,240,0.55),
+    958px 541px 0 0px rgba(200,205,240,0.55),
+    1328px 84px 0 0px rgba(200,205,240,0.55),
+    913px 1035px 0 0px rgba(200,205,240,0.55),
+    1524px 226px 0 0px rgba(200,205,240,0.55),
+    1296px 811px 0 0px rgba(200,205,240,0.55),
+    1376px 354px 0 0px rgba(200,205,240,0.55),
+    1328px 465px 0 0px rgba(200,205,240,0.55),
+    1376px 88px 0 0px rgba(200,205,240,0.55),
+    1068px 1444px 0 0px rgba(200,205,240,0.55),
+    1674px 1876px 0 0px rgba(200,205,240,0.55),
+    623px 1385px 0 0px rgba(200,205,240,0.55),
+    679px 1050px 0 0px rgba(200,205,240,0.55),
+    1307px 1982px 0 0px rgba(200,205,240,0.55),
+    1160px 1976px 0 0px rgba(200,205,240,0.55),
+    537px 1352px 0 0px rgba(200,205,240,0.55),
+    617px 1532px 0 0px rgba(200,205,240,0.55),
+    784px 1582px 0 0px rgba(200,205,240,0.55),
+    580px 1064px 0 0px rgba(200,205,240,0.55),
+    1459px 946px 0 0px rgba(200,205,240,0.55),
+    1601px 691px 0 0px rgba(200,205,240,0.55),
+    1124px 1295px 0 0px rgba(200,205,240,0.55),
+    288px 1508px 0 0px rgba(200,205,240,0.55),
+    1263px 1343px 0 0px rgba(200,205,240,0.55),
+    1543px 405px 0 0px rgba(200,205,240,0.55),
+    572px 795px 0 0px rgba(200,205,240,0.55),
+    1314px 1648px 0 0px rgba(200,205,240,0.55),
+    838px 763px 0 0px rgba(200,205,240,0.55),
+    675px 1603px 0 0px rgba(200,205,240,0.55),
+    490px 667px 0 0px rgba(200,205,240,0.55),
+    910px 1684px 0 0px rgba(200,205,240,0.55),
+    92px 1360px 0 0px rgba(200,205,240,0.55),
+    392px 1573px 0 0px rgba(200,205,240,0.55),
+    1290px 35px 0 0px rgba(200,205,240,0.55),
+    1209px 884px 0 0px rgba(200,205,240,0.55),
+    1469px 1790px 0 0px rgba(200,205,240,0.55),
+    135px 466px 0 0px rgba(200,205,240,0.55),
+    156px 989px 0 0px rgba(200,205,240,0.55),
+    1572px 1402px 0 0px rgba(200,205,240,0.55),
+    1853px 326px 0 0px rgba(200,205,240,0.55),
+    1274px 529px 0 0px rgba(200,205,240,0.55),
+    1698px 1532px 0 0px rgba(200,205,240,0.55),
+    1462px 462px 0 0px rgba(200,205,240,0.55),
+    1345px 1345px 0 0px rgba(200,205,240,0.55),
+    1690px 1728px 0 0px rgba(200,205,240,0.55),
+    1119px 1449px 0 0px rgba(200,205,240,0.55),
+    680px 738px 0 0px rgba(200,205,240,0.55),
+    865px 1500px 0 0px rgba(200,205,240,0.55),
+    1382px 1518px 0 0px rgba(200,205,240,0.55),
+    899px 1856px 0 0px rgba(200,205,240,0.55),
+    1366px 521px 0 0px rgba(200,205,240,0.55),
+    927px 1549px 0 0px rgba(200,205,240,0.55),
+    1684px 1185px 0 0px rgba(200,205,240,0.55),
+    556px 462px 0 0px rgba(200,205,240,0.55),
+    646px 1292px 0 0px rgba(200,205,240,0.55),
+    1138px 1380px 0 0px rgba(200,205,240,0.55),
+    327px 1423px 0 0px rgba(200,205,240,0.55),
+    766px 740px 0 0px rgba(200,205,240,0.55),
+    1390px 160px 0 0px rgba(200,205,240,0.55),
+    630px 864px 0 0px rgba(200,205,240,0.55),
+    349px 1860px 0 0px rgba(200,205,240,0.55),
+    900px 1145px 0 0px rgba(200,205,240,0.55),
+    1054px 615px 0 0px rgba(200,205,240,0.55),
+    1528px 459px 0 0px rgba(200,205,240,0.55),
+    1267px 882px 0 0px rgba(200,205,240,0.55),
+    1467px 1640px 0 0px rgba(200,205,240,0.55),
+    42px 1429px 0 0px rgba(200,205,240,0.55),
+    1169px 1123px 0 0px rgba(200,205,240,0.55),
+    129px 374px 0 0px rgba(200,205,240,0.55),
+    989px 845px 0 0px rgba(200,205,240,0.55),
+    1343px 1201px 0 0px rgba(200,205,240,0.55),
+    841px 953px 0 0px rgba(200,205,240,0.55),
+    1364px 31px 0 0px rgba(200,205,240,0.55),
+    1369px 789px 0 0px rgba(200,205,240,0.55),
+    627px 541px 0 0px rgba(200,205,240,0.55),
+    1098px 1439px 0 0px rgba(200,205,240,0.55),
+    610px 1057px 0 0px rgba(200,205,240,0.55),
+    891px 1190px 0 0px rgba(200,205,240,0.55),
+    580px 1509px 0 0px rgba(200,205,240,0.55),
+    1876px 820px 0 0px rgba(200,205,240,0.55),
+    619px 1816px 0 0px rgba(200,205,240,0.55),
+    865px 37px 0 0px rgba(200,205,240,0.55),
+    1044px 595px 0 0px rgba(200,205,240,0.55),
+    1620px 1834px 0 0px rgba(200,205,240,0.55),
+    1831px 1288px 0 0px rgba(200,205,240,0.55),
+    1437px 100px 0 0px rgba(200,205,240,0.55),
+    1423px 1743px 0 0px rgba(200,205,240,0.55),
+    1981px 16px 0 0px rgba(200,205,240,0.55),
+    1344px 843px 0 0px rgba(200,205,240,0.55),
+    1174px 1053px 0 0px rgba(200,205,240,0.55),
+    691px 263px 0 0px rgba(200,205,240,0.55),
+    938px 1769px 0 0px rgba(200,205,240,0.55),
+    314px 1314px 0 0px rgba(200,205,240,0.55),
+    504px 1575px 0 0px rgba(200,205,240,0.55),
+    1092px 186px 0 0px rgba(200,205,240,0.55),
+    1355px 938px 0 0px rgba(200,205,240,0.55),
+    777px 293px 0 0px rgba(200,205,240,0.55),
+    641px 1944px 0 0px rgba(200,205,240,0.55),
+    333px 1084px 0 0px rgba(200,205,240,0.55),
+    452px 1768px 0 0px rgba(200,205,240,0.55),
+    1309px 490px 0 0px rgba(200,205,240,0.55),
+    669px 1254px 0 0px rgba(200,205,240,0.55),
+    1160px 1575px 0 0px rgba(200,205,240,0.55),
+    1551px 1886px 0 0px rgba(200,205,240,0.55),
+    626px 792px 0 0px rgba(200,205,240,0.55),
+    1260px 1391px 0 0px rgba(200,205,240,0.55),
+    1117px 998px 0 0px rgba(200,205,240,0.55),
+    281px 252px 0 0px rgba(200,205,240,0.55),
+    1262px 261px 0 0px rgba(200,205,240,0.55),
+    353px 698px 0 0px rgba(200,205,240,0.55),
+    1530px 1183px 0 0px rgba(200,205,240,0.55),
+    118px 963px 0 0px rgba(200,205,240,0.55),
+    1111px 1595px 0 0px rgba(200,205,240,0.55),
+    1299px 1222px 0 0px rgba(200,205,240,0.55),
+    1596px 396px 0 0px rgba(200,205,240,0.55),
+    1806px 812px 0 0px rgba(200,205,240,0.55),
+    1934px 1859px 0 0px rgba(200,205,240,0.55),
+    202px 962px 0 0px rgba(200,205,240,0.55),
+    1098px 219px 0 0px rgba(200,205,240,0.55),
+    1560px 1355px 0 0px rgba(200,205,240,0.55),
+    179px 1711px 0 0px rgba(200,205,240,0.55),
+    1526px 1853px 0 0px rgba(200,205,240,0.55),
+    419px 1324px 0 0px rgba(200,205,240,0.55),
+    1931px 1790px 0 0px rgba(200,205,240,0.55),
+    1133px 819px 0 0px rgba(200,205,240,0.55);
+}
+
+.stars-md::after {
+  width: 2px;
+  height: 2px;
+  background: transparent;
+  animation: drift-md 200s linear infinite;
+  box-shadow:
+    1141px 130px 0 1px rgba(200,205,240,0.65),
+    589px 650px 0 1px rgba(200,205,240,0.65),
+    1980px 974px 0 1px rgba(200,205,240,0.65),
+    1095px 1949px 0 1px rgba(200,205,240,0.65),
+    332px 990px 0 1px rgba(200,205,240,0.65),
+    774px 384px 0 1px rgba(200,205,240,0.65),
+    385px 1754px 0 1px rgba(200,205,240,0.65),
+    909px 295px 0 1px rgba(200,205,240,0.65),
+    1528px 980px 0 1px rgba(200,205,240,0.65),
+    402px 114px 0 1px rgba(200,205,240,0.65),
+    1997px 61px 0 1px rgba(200,205,240,0.65),
+    368px 143px 0 1px rgba(200,205,240,0.65),
+    531px 1448px 0 1px rgba(200,205,240,0.65),
+    1727px 873px 0 1px rgba(200,205,240,0.65),
+    712px 1416px 0 1px rgba(200,205,240,0.65),
+    1263px 1311px 0 1px rgba(200,205,240,0.65),
+    1940px 909px 0 1px rgba(200,205,240,0.65),
+    527px 178px 0 1px rgba(200,205,240,0.65),
+    377px 1799px 0 1px rgba(200,205,240,0.65),
+    20px 1890px 0 1px rgba(200,205,240,0.65),
+    1259px 1407px 0 1px rgba(200,205,240,0.65),
+    818px 920px 0 1px rgba(200,205,240,0.65),
+    168px 635px 0 1px rgba(200,205,240,0.65),
+    674px 1730px 0 1px rgba(200,205,240,0.65),
+    1334px 497px 0 1px rgba(200,205,240,0.65),
+    184px 1535px 0 1px rgba(200,205,240,0.65),
+    501px 386px 0 1px rgba(200,205,240,0.65),
+    718px 1733px 0 1px rgba(200,205,240,0.65),
+    663px 354px 0 1px rgba(200,205,240,0.65),
+    593px 868px 0 1px rgba(200,205,240,0.65),
+    311px 167px 0 1px rgba(200,205,240,0.65),
+    1738px 1109px 0 1px rgba(200,205,240,0.65),
+    97px 681px 0 1px rgba(200,205,240,0.65),
+    27px 938px 0 1px rgba(200,205,240,0.65),
+    1879px 260px 0 1px rgba(200,205,240,0.65),
+    1968px 1411px 0 1px rgba(200,205,240,0.65),
+    1453px 1945px 0 1px rgba(200,205,240,0.65),
+    329px 1962px 0 1px rgba(200,205,240,0.65),
+    709px 861px 0 1px rgba(200,205,240,0.65),
+    628px 291px 0 1px rgba(200,205,240,0.65),
+    1224px 1656px 0 1px rgba(200,205,240,0.65),
+    537px 142px 0 1px rgba(200,205,240,0.65),
+    1541px 325px 0 1px rgba(200,205,240,0.65),
+    1904px 942px 0 1px rgba(200,205,240,0.65),
+    177px 1425px 0 1px rgba(200,205,240,0.65),
+    303px 1133px 0 1px rgba(200,205,240,0.65),
+    1466px 110px 0 1px rgba(200,205,240,0.65),
+    228px 1162px 0 1px rgba(200,205,240,0.65),
+    1871px 648px 0 1px rgba(200,205,240,0.65),
+    1807px 1110px 0 1px rgba(200,205,240,0.65),
+    1997px 612px 0 1px rgba(200,205,240,0.65),
+    1219px 1717px 0 1px rgba(200,205,240,0.65),
+    795px 1976px 0 1px rgba(200,205,240,0.65),
+    1056px 769px 0 1px rgba(200,205,240,0.65),
+    1644px 1658px 0 1px rgba(200,205,240,0.65),
+    61px 465px 0 1px rgba(200,205,240,0.65),
+    130px 45px 0 1px rgba(200,205,240,0.65),
+    1101px 1686px 0 1px rgba(200,205,240,0.65),
+    1552px 1443px 0 1px rgba(200,205,240,0.65),
+    313px 1745px 0 1px rgba(200,205,240,0.65),
+    1456px 956px 0 1px rgba(200,205,240,0.65),
+    1318px 1298px 0 1px rgba(200,205,240,0.65),
+    1959px 1010px 0 1px rgba(200,205,240,0.65),
+    388px 482px 0 1px rgba(200,205,240,0.65),
+    263px 771px 0 1px rgba(200,205,240,0.65),
+    843px 1067px 0 1px rgba(200,205,240,0.65),
+    1150px 1704px 0 1px rgba(200,205,240,0.65),
+    1840px 682px 0 1px rgba(200,205,240,0.65),
+    1734px 1875px 0 1px rgba(200,205,240,0.65),
+    35px 1035px 0 1px rgba(200,205,240,0.65),
+    1939px 1795px 0 1px rgba(200,205,240,0.65),
+    896px 1076px 0 1px rgba(200,205,240,0.65),
+    1788px 820px 0 1px rgba(200,205,240,0.65),
+    1097px 150px 0 1px rgba(200,205,240,0.65),
+    114px 949px 0 1px rgba(200,205,240,0.65),
+    827px 815px 0 1px rgba(200,205,240,0.65),
+    1311px 1692px 0 1px rgba(200,205,240,0.65),
+    1702px 616px 0 1px rgba(200,205,240,0.65),
+    1913px 105px 0 1px rgba(200,205,240,0.65),
+    300px 1238px 0 1px rgba(200,205,240,0.65);
+}
+
+.stars-lg::after {
+  width: 3px;
+  height: 3px;
+  background: transparent;
+  animation: drift-lg 300s linear infinite;
+  box-shadow:
+    1137px 1200px 0 1px rgba(200,205,240,0.85),
+    323px 674px 0 1px rgba(200,205,240,0.85),
+    15px 492px 0 1px rgba(200,205,240,0.85),
+    1369px 928px 0 1px rgba(200,205,240,0.85),
+    1195px 341px 0 1px rgba(200,205,240,0.85),
+    2px 1652px 0 1px rgba(200,205,240,0.85),
+    567px 738px 0 1px rgba(200,205,240,0.85),
+    1535px 1197px 0 1px rgba(200,205,240,0.85),
+    1423px 1157px 0 1px rgba(200,205,240,0.85),
+    1624px 322px 0 1px rgba(200,205,240,0.85),
+    1490px 1010px 0 1px rgba(200,205,240,0.85),
+    1321px 1375px 0 1px rgba(200,205,240,0.85),
+    950px 1510px 0 1px rgba(200,205,240,0.85),
+    436px 708px 0 1px rgba(200,205,240,0.85),
+    851px 1162px 0 1px rgba(200,205,240,0.85),
+    1779px 1430px 0 1px rgba(200,205,240,0.85),
+    1508px 1501px 0 1px rgba(200,205,240,0.85),
+    1472px 27px 0 1px rgba(200,205,240,0.85),
+    599px 36px 0 1px rgba(200,205,240,0.85),
+    1312px 18px 0 1px rgba(200,205,240,0.85),
+    269px 454px 0 1px rgba(200,205,240,0.85),
+    1312px 1726px 0 1px rgba(200,205,240,0.85),
+    1679px 363px 0 1px rgba(200,205,240,0.85),
+    495px 1287px 0 1px rgba(200,205,240,0.85),
+    237px 1923px 0 1px rgba(200,205,240,0.85),
+    841px 1353px 0 1px rgba(200,205,240,0.85),
+    668px 736px 0 1px rgba(200,205,240,0.85),
+    1681px 774px 0 1px rgba(200,205,240,0.85),
+    541px 1748px 0 1px rgba(200,205,240,0.85),
+    1054px 1790px 0 1px rgba(200,205,240,0.85);
+}
+
+@keyframes drift-sm {
+  from { transform: translateY(0); }
+  to   { transform: translateY(-2000px); }
+}
+@keyframes drift-md {
+  from { transform: translateY(0); }
+  to   { transform: translateY(-2000px); }
+}
+@keyframes drift-lg {
+  from { transform: translateY(0); }
+  to   { transform: translateY(-2000px); }
+}
+
+/* ─── Print ─── */
+@media print {
+  .star-field,
+  .constellation-divider { display: none !important; }
+
+  html, body { background: #fff !important; color: #111 !important; }
+
+  h1, h2, h3 { color: #111 !important; }
+  a { color: #111 !important; }
+
+  .skill-tag {
+    border: 1px solid #ccc !important;
+    background: transparent !important;
+    color: #111 !important;
+  }
+
+  .experience-entry { break-inside: avoid; }
+}

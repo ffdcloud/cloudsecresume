@@ -1,0 +1,148 @@
+---
+import StarField from '../components/StarField.astro';
+import ConstellationDivider from '../components/ConstellationDivider.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+import ExperienceEntry from '../components/ExperienceEntry.astro';
+import SkillGroup from '../components/SkillGroup.astro';
+import EducationEntry from '../components/EducationEntry.astro';
+import { meta, summary, experience, skills, education } from '../data/resume';
+import '../styles/fonts.css';
+import '../styles/global.css';
+---
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{meta.name} — {meta.title}</title>
+  <meta name="description" content={summary.slice(0, 155)} />
+  <meta name="robots" content="noindex" />
+</head>
+<body>
+
+  <StarField />
+
+  <main>
+
+    <!-- Header -->
+    <header class="resume-header">
+      <div class="name-block">
+        <h1 class="name">{meta.name}</h1>
+        <p class="title">{meta.title}</p>
+      </div>
+      <div class="contact-row">
+        <a href={`mailto:${meta.email}`}>{meta.email}</a>
+        <span>{meta.location}</span>
+        <a href={`https://${meta.linkedin}`} target="_blank" rel="noopener">{meta.linkedin}</a>
+        <a href={`https://${meta.github}`} target="_blank" rel="noopener">{meta.github}</a>
+      </div>
+    </header>
+
+    <!-- Summary -->
+    <section>
+      <SectionHeader title="Summary" />
+      <p class="summary-text">{summary}</p>
+    </section>
+
+    <ConstellationDivider />
+
+    <!-- Experience -->
+    <section>
+      <SectionHeader title="Experience" />
+      {experience.map(pos => <ExperienceEntry position={pos} />)}
+    </section>
+
+    <ConstellationDivider />
+
+    <!-- Skills -->
+    <section>
+      <SectionHeader title="Skills" />
+      <dl class="skills-grid">
+        {skills.map(group => <SkillGroup group={group} />)}
+      </dl>
+    </section>
+
+    <ConstellationDivider />
+
+    <!-- Education -->
+    <section>
+      <SectionHeader title="Education" />
+      {education.map(entry => <EducationEntry entry={entry} />)}
+    </section>
+
+  </main>
+
+</body>
+</html>
+
+<style>
+  body {
+    position: relative;
+    min-height: 100vh;
+  }
+
+  main {
+    position: relative;
+    z-index: 10;
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 5rem 2rem 6rem;
+  }
+
+  /* Header */
+  .resume-header {
+    margin-bottom: 3.5rem;
+  }
+  .name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 700;
+    color: var(--bright);
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+  .title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--accent);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-top: 0.5rem;
+  }
+  .contact-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
+    margin-top: 1.25rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--muted);
+  }
+
+  /* Summary */
+  .summary-text {
+    font-size: 0.9375rem;
+    line-height: 1.75;
+    color: var(--body);
+    max-width: 65ch;
+  }
+
+  /* Skills grid */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    column-gap: 2rem;
+    row-gap: 0.85rem;
+    align-items: start;
+  }
+
+  @media (max-width: 480px) {
+    main { padding: 3rem 1.25rem 4rem; }
+
+    .skills-grid {
+      grid-template-columns: 1fr;
+      row-gap: 0.5rem;
+    }
+  }
+</style>

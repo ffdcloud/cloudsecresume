@@ -1,0 +1,53 @@
+---
+import type { EducationEntry } from '../data/resume';
+interface Props { entry: EducationEntry }
+const { entry } = Astro.props;
+---
+<article class="education-entry">
+  <div class="edu-header">
+    <div>
+      <h3 class="institution">{entry.institution}</h3>
+      <p class="degree">{entry.degree}</p>
+      {entry.note && <p class="note">{entry.note}</p>}
+    </div>
+    <time class="period">{entry.period}</time>
+  </div>
+</article>
+
+<style>
+  .education-entry {
+    margin-bottom: 1.5rem;
+  }
+  .edu-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .institution {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--bright);
+  }
+  .degree {
+    font-size: 0.875rem;
+    color: var(--body);
+    margin-top: 0.15rem;
+  }
+  .note {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--muted);
+    margin-top: 0.25rem;
+  }
+  .period {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--muted);
+    white-space: nowrap;
+    padding-top: 0.2rem;
+    flex-shrink: 0;
+  }
+</style>
